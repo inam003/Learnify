@@ -1,12 +1,34 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Header } from './main-app/header/header';
+import { Footer } from './main-app/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Header, Footer],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
-  protected readonly title = signal('first-app');
+  title = 'My First Angular App';
+  // private router = inject(Router);
+
+  // constructor() {
+  //   console.log('Constructor called');
+  // }
+
+  constructor(private router: Router) {}
+
+  navigate() {
+    this.router.navigate(['/about']);
+  }
+
+  // ngOnInit() {
+  //   console.log('ngOnInit called');
+  //   this.changeTitle();
+  // }
+
+  changeTitle() {
+    this.title = 'Title Changed!';
+  }
 }

@@ -1,0 +1,20 @@
+.card {
+  width: 70%;
+  margin: auto;
+  margin-top: 5vh;
+  .card-header {
+    font-size: 1.8rem;
+  }
+}
+
+.save-btn {
+  width: 10rem;
+  font-size: 1rem;
+}
+
+.img-preview {
+  img {
+    height: 10rem;
+    width: 10rem;
+  }
+}
